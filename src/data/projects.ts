@@ -42,7 +42,7 @@ export const projects: Project[] = [
     liveUrl: 'https://clasesramosdenegocios.cl', order: 1, featured: true,
   },
   {
-    id: 'premium-detailing', title: 'BNK Auto Detailing', industry: 'Automotive detailing',
+    id: 'premium-detailing', title: 'Pitlane Detail Studio', industry: 'Automotive detailing',
     type: 'Design Concept', description: 'An independent website concept for an auto detailing studio, presented under a fictional name.',
     challenge: 'Help drivers choose between a full detail and targeted treatments such as odor removal or paint polishing.',
     solution: 'Give each treatment a short explanation and an inquiry link, then ask for the vehicle, desired service and preferred date in the proposed booking form.',
