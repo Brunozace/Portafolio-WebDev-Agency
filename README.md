@@ -40,4 +40,4 @@ Clases Ramos de Negocios uses desktop and phone captures of the supplied live cl
 
 ## Optional assets and profiles
 
-A downloadable portrait can be added to About when available. LinkedIn, WhatsApp and a custom domain can be configured independently. The portfolio already supports email inquiries with the supplied address.
+To display the About portrait, upload your photo to `src/assets/perfillinkdn.jpg` (exact lowercase filename) and rebuild. The image keeps its original proportions. LinkedIn, WhatsApp and a custom domain can be configured independently. The portfolio already supports email inquiries with the supplied address.

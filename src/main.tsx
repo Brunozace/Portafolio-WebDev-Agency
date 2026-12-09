@@ -8,6 +8,11 @@ import { selectedWork } from './data/projects'
 import { site, channels } from './config/site'
 import './style.css'
 
+const portraits = import.meta.glob<string>('./assets/perfillinkdn.jpg', {
+  eager: true, query: '?url', import: 'default',
+})
+const portrait = portraits['./assets/perfillinkdn.jpg']
+
 function App() {
   const featured = selectedWork[0]
   return <div id="top">
@@ -23,7 +28,8 @@ function App() {
         {featured && <ProjectPreview project={featured} hero/>}
       </div></section>
       <Work/><Practice/>
-      <section id="about" className="wrap block split"><div><p className="label">About</p><h2>Direct collaboration with an independent developer.</h2></div>
+      <section id="about" className="wrap block split"><div>
+        {portrait && <img className="about-portrait" src={portrait} alt="Bruno Sanchez" loading="lazy" decoding="async"/>}<p className="label">About</p><h2>Direct collaboration with an independent developer.</h2></div>
         <div className="copy"><p>I’m Bruno Sanchez, an independent web and software developer with a software engineering background.</p>
         <p>You work directly with me from the first conversation through launch. I start by learning how your business handles inquiries, bookings and day-to-day work, then build the website around those needs.</p>
         <dl className="about-facts"><div><dt>Communication</dt><dd>Direct updates</dd></div><div><dt>Background</dt><dd>Software engineering</dd></div><div><dt>Availability</dt><dd>International</dd></div></dl></div>

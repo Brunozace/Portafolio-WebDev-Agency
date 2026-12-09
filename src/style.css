@@ -114,3 +114,5 @@ body:has(dialog[open]) {overflow:hidden}
 }
 @media(max-width:520px){.service-grid,.steps,.fields {grid-template-columns:1fr}.steps {padding-top:24px;margin-top:24px}.fields {gap:18px}.about-facts {gap:18px}.frame figcaption span:nth-child(2) {display:none}}
 @media(prefers-reduced-motion:reduce){html {scroll-behavior:auto}}
+
+.about-portrait {display:block;width:min(100%,320px);height:auto;margin-bottom:24px;border:1px solid var(--rule)}
