@@ -36,7 +36,7 @@ The configured public URL sets the Vite asset base, canonical URL, social metada
 3. Set the display order and enable `featured`. Add a live link, technologies or additional screenshots if applicable. The gallery checks for the required text and both images. It sorts eligible entries, alternates their layouts and uses the first eligible project in the hero.
 4. Run the build and inspect the project dialog, images and links at phone and desktop widths.
 
-Clases Ramos de Negocios uses desktop and phone captures of the supplied live client website. Pitlane Detail Studio is an anonymized automotive detailing concept captured from the supplied design. Its previews feature the service directory because the original photo links were unavailable. The four remaining concept categories are unpublished entries awaiting assets and final copy. Service descriptions and optional prices live in `src/data/services.ts`.
+Clases Ramos de Negocios uses desktop and phone captures of the supplied live client website. Pitlane Detail Studio is an anonymized automotive detailing concept captured from the supplied design. Its previews feature the service directory because the original photo links were unavailable. Verde Litoral is an anonymized landscaping concept featuring the supplied Spanish-language service-area checker and quote form. The three remaining concept categories are unpublished entries awaiting assets and final copy. Service descriptions and optional prices live in `src/data/services.ts`.
 
 ## Optional assets and profiles
 

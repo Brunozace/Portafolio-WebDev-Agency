@@ -5,6 +5,9 @@ import mobile from '../assets/projects/clases-mobile.webp'
 import pitlaneDesktop from '../assets/projects/pitlane-desktop.webp'
 import pitlaneMobile from '../assets/projects/pitlane-mobile.webp'
 
+import verdeDesktop from '../assets/projects/verde-desktop.webp'
+import verdeMobile from '../assets/projects/verde-mobile.webp'
+
 export type ProjectImage = { src: string; alt: string; width: number; height: number; srcSet?: string }
 export type Project = {
   id: string
@@ -25,7 +28,6 @@ export type Project = {
 
 const concepts = [
   ['mobile-detailing', 'Mobile automotive detailing'],
-  ['landscaping', 'Landscaping and property maintenance'],
   ['interiors', 'Interior design'],
   ['remodeling', 'Home remodeling'],
 ]
@@ -48,9 +50,18 @@ export const projects: Project[] = [
     mobile: { src: pitlaneMobile, width: 390, height: 844, alt: 'Phone layout with booking and service buttons above a single-column treatment list' },
     order: 2, featured: true,
   },
+  {
+    id: 'landscaping', title: 'Verde Litoral', industry: 'Landscaping and property maintenance',
+    type: 'Design Concept', description: 'A Spanish-language landscaping website concept for homeowners and businesses in Puerto Rico.',
+    challenge: 'Let property owners check whether their municipality is on the maintenance route before requesting a quote.',
+    solution: 'Pair a municipality selector with a map of the northern service corridor, then collect the location and property details in a quote form.',
+    desktop: { src: verdeDesktop, width: 1440, height: 960, alt: 'Municipality selector beside a map of northern Puerto Rico, followed by a landscaping quote form' },
+    mobile: { src: verdeMobile, width: 390, height: 844, alt: 'Mobile service-area checker above a map marking Quebradillas, Bayamón and San Juan' },
+    order: 3, featured: true,
+  },
   ...concepts.map(([id, industry], index) => ({
     id, title: '', industry, type: 'Design Concept' as const,
-    description: '', challenge: '', solution: '', order: index + 3, featured: false,
+    description: '', challenge: '', solution: '', order: index + 4, featured: false,
   })),
 ]
 export type PublishedProject = Project & {desktop: ProjectImage; mobile: ProjectImage}
