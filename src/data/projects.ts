@@ -46,8 +46,8 @@ export const projects: Project[] = [
     type: 'Design Concept', description: 'An independent website concept for an auto detailing studio, presented under a fictional name.',
     challenge: 'Help drivers choose between a full detail and targeted treatments such as odor removal or paint polishing.',
     solution: 'Give each treatment a short explanation and an inquiry link, then ask for the vehicle, desired service and preferred date in the proposed booking form.',
-    desktop: { src: pitlaneDesktop, width: 1440, height: 960, alt: 'Detailing studio concept with a booking call to action and a five-service directory' },
-    mobile: { src: pitlaneMobile, width: 390, height: 844, alt: 'Phone layout with booking and service buttons above a single-column treatment list' },
+    desktop: { src: pitlaneDesktop, width: 1069, height: 864, alt: 'Pitlane Detail Studio desktop homepage with booking buttons above a blue SUV in a detailing workshop' },
+    mobile: { src: pitlaneMobile, width: 294, height: 886, alt: 'Mobile homepage with stacked booking and service buttons above the workshop photograph' },
     order: 2, featured: true,
   },
   {
