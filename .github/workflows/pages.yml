@@ -6,10 +6,12 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: pages
+  group: portfolio-production
   cancel-in-progress: false
 jobs:
   build:
+    outputs:
+      index_hash: ${{ steps.fingerprint.outputs.index_hash }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,19 +21,55 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - id: fingerprint
+        run: echo "index_hash=$(sha256sum dist/index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
   deploy:
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     needs: build
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Wait for branch publishing when enabled
+        if: github.event_name == 'push'
+        timeout-minutes: 12
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          if [[ "$mode" != "legacy" ]]; then exit 0; fi
+          while true; do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&event=dynamic" \
+              --jq '[.workflow_runs[] | select(.path == "dynamic/pages/pages-build-deployment")] | first | .status')
+            if [[ "$state" == "completed" ]]; then break; fi
+            sleep 5
+          done
       - id: deployment
         uses: actions/deploy-pages@v4
+  verify:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Test the public homepage in Chrome
+        env:
+          CHROME_BIN: /usr/bin/google-chrome
+          SITE_URL: ${{ needs.deploy.outputs.page_url }}
+          INDEX_HASH: ${{ needs.build.outputs.index_hash }}
+        run: node scripts/check-deployment.mjs "$SITE_URL" "$INDEX_HASH"
