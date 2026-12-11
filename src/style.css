@@ -116,3 +116,9 @@ body:has(dialog[open]) {overflow:hidden}
 @media(prefers-reduced-motion:reduce){html {scroll-behavior:auto}}
 
 .about-portrait {display:block;width:min(100%,320px);height:auto;margin-bottom:24px;border:1px solid var(--rule)}
+
+.language-switch {display:flex;align-items:center;gap:2px;font:500 12px var(--mono);flex-shrink:0}
+.language-switch button {padding:8px 6px;color:var(--muted);cursor:pointer}
+.language-switch button[aria-pressed="true"] {color:var(--button);text-decoration:underline;text-underline-offset:4px;font-weight:700}
+@media (max-width:1180px) {.signature small {display:none}}
+@media (max-width:760px) {.bar {gap:10px}.bar .menu-toggle {order:2}.language-switch {margin-left:auto}}

@@ -20,18 +20,26 @@ try {
       assert.equal(hash, expectedHash, 'The public homepage differs from the deployed build')
       await page.locator('main h1').waitFor({ timeout: 10000 })
       await page.locator('#contact').waitFor({ state: 'attached' })
-      const previews = page.getByRole('button', { name: 'View project', exact: true })
-      for (const button of await previews.all()) {
-        await button.click()
-        const dialog = page.getByRole('dialog')
-        await dialog.waitFor()
-        await dialog.locator('img').evaluateAll(images => Promise.all(images.map(image => {
-          image.loading = 'eager'
-          return image.decode()
-        })))
-        await page.keyboard.press('Escape')
-        await dialog.waitFor({ state: 'detached' })
+      for (const [code, name, previewLabel] of [['en', 'English', 'View project'], ['es', 'Español', 'Ver proyecto']]) {
+        await page.getByRole('button', { name, exact: true }).click()
+        await page.locator('html[lang="' + code + '"]').waitFor()
+        const previews = page.getByRole('button', { name: previewLabel, exact: true })
+        for (const button of await previews.all()) {
+          await button.click()
+          const dialog = page.getByRole('dialog')
+          await dialog.waitFor()
+          await dialog.locator('img').evaluateAll(images => Promise.all(images.map(image => {
+            image.loading = 'eager'
+            return image.decode()
+          })))
+          await page.keyboard.press('Escape')
+          await dialog.waitFor({ state: 'detached' })
+        }
       }
+      await page.reload()
+      await page.getByRole('button', { name: 'Abrir borrador de correo' }).waitFor()
+      await page.getByRole('button', { name: 'English', exact: true }).click()
+      await page.getByRole('button', { name: 'Open email draft' }).waitFor()
       assert.deepEqual(errors, [], 'Browser errors loading the portfolio')
       console.log('Verified the deployed HTML, rendered homepage and project previews at', url)
       break
